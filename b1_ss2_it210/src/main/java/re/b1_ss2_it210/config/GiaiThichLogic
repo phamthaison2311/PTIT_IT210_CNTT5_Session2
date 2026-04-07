@@ -1,0 +1,9 @@
+1. Lỗi trong MyWebAppInitializer
+ - Lỗi: cấu hình getServletMappings() sai khi xác ịnh vùng của DispatcherServlet
+ Khi để "/api/*", DispatcherServlet chỉ tiếp nhận những Request bắt đầu bằng /api/ (ví dụ: /demo/api/welcome).
+ Hậu quả: Khi người dùng truy cập /demo/welcome, Tomcat không tìm thấy Servlet nào khớp với URL này nên trả về 404 Not Found.
+
+ 2. Lỗi trong WebConfig.java: Hậu quả của @ComponentScan(basePackages = "com.demo.service")?
+  -Hậu quả: Spring sẽ chỉ quét các Bean (như @Service) nằm trong package com.demo.service.
+  -Vấn đề: WelcomeController của chúng ta nằm ở package com.demo.controller. Vì không được quét tới, Spring Container sẽ không khởi tạo Controller này.
+  -Kết quả: Dù bạn có sửa Mapping ở bước 1 thành /, Spring vẫn báo 404 vì nó không biết /welcome được xử lý ở đâu.
